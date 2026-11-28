@@ -14,7 +14,6 @@ EPOCHS = 10
 LEARNING_RATE = 0.001
 
 
-# Create pretrained MobileNetV2 model
 model = create_model(
     num_classes=NUM_CLASSES,
     pretrained=True,
@@ -24,11 +23,9 @@ model = create_model(
 model = model.to(DEVICE)
 
 
-# Loss function
 criterion = torch.nn.CrossEntropyLoss()
 
 
-# Optimizer
 optimizer = optim.Adam(
     model.classifier.parameters(),
     lr=LEARNING_RATE
@@ -45,7 +42,6 @@ best_val_accuracy = 0.0
 
 for epoch in range(EPOCHS):
 
-    # ---------- TRAINING ----------
     model.train()
 
     train_loss = 0.0
@@ -88,7 +84,6 @@ for epoch in range(EPOCHS):
     )
 
 
-    # ---------- VALIDATION ----------
     model.eval()
 
     val_correct = 0
@@ -128,7 +123,6 @@ for epoch in range(EPOCHS):
     )
 
 
-    # Save best checkpoint
     if val_accuracy > best_val_accuracy:
 
         best_val_accuracy = val_accuracy

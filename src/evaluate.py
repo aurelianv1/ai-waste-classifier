@@ -18,13 +18,11 @@ DEVICE = torch.device(
 NUM_CLASSES = len(test_dataset.classes)
 
 
-# Create model architecture
 model = create_model(
     num_classes=NUM_CLASSES
 )
 
 
-# Load best checkpoint
 model.load_state_dict(
     torch.load(
         "models/best_waste_classifier.pth",
@@ -102,7 +100,6 @@ print("Confusion Matrix:\n")
 print(cm)
 
 
-# Create confusion matrix visualization
 display = ConfusionMatrixDisplay(
     confusion_matrix=cm,
     display_labels=test_dataset.classes

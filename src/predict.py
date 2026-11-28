@@ -31,13 +31,11 @@ transform = transforms.Compose([
 ])
 
 
-# Create model architecture
 model = create_model(
     num_classes=len(CLASSES)
 )
 
 
-# Load trained checkpoint
 model.load_state_dict(
     torch.load(
         "models/best_waste_classifier.pth",

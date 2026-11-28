@@ -8,12 +8,10 @@ from torchvision import transforms
 from torchvision.models import mobilenet_v2
 
 
-# Paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "best_waste_classifier.pth"
 
 
-# Configuration
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 CLASSES = [
@@ -35,7 +33,6 @@ DISPOSAL_GUIDE = {
 }
 
 
-# Image preprocessing
 transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor(),
@@ -83,11 +80,9 @@ def predict(image, model):
     return predicted_class, confidence, probabilities
 
 
-# Load model
 model = load_model()
 
 
-# Page
 st.set_page_config(
     page_title="AI Waste Classifier",
     page_icon="♻️",
@@ -147,8 +142,6 @@ if uploaded_file is not None:
         )
 
 
-    # Only show a disposal recommendation
-    # when confidence is at least 50%
     if confidence >= 0.50:
         st.subheader("Disposal recommendation")
 

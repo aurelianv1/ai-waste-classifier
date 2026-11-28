@@ -1,19 +1,13 @@
-# Virtual environment
 .venv/
 
-# Python
 __pycache__/
 *.py[cod]
 
-# Dataset
 data/
 
-# IDE
 .idea/
 .vscode/
 
-# OS
 .DS_Store
 
-# Temporary files
 *.tmp
